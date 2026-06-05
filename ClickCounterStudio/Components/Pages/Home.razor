@@ -1,0 +1,47 @@
+@page "/"
+
+<PageTitle>Click Counter</PageTitle>
+
+<section class="counter-page" aria-label="Click counter">
+    <div class="welcome-panel">
+        <span class="small-tag">CLICK COUNTER</span>
+        <h1>How many clicks today?</h1>
+        <div class="soft-line"></div>
+    </div>
+
+    <div class="counter-panel">
+        <div class="score-label">Current total</div>
+        <div class="score" aria-live="polite">@count</div>
+
+        <div class="actions">
+            <button class="add-button" @onclick="IncrementCount">
+                <span class="add-mark" aria-hidden="true">+</span>
+                Add click
+            </button>
+            <button class="clear-button" @onclick="ResetCount">Reset</button>
+        </div>
+
+        <div class="edit-box">
+            <label for="countInput">Change total</label>
+            <input id="countInput"
+                   class="number-input"
+                   type="number"
+                   @bind="count"
+                   @bind:event="oninput" />
+        </div>
+    </div>
+</section>
+
+@code {
+    private int count;
+
+    private void IncrementCount()
+    {
+        count++;
+    }
+
+    private void ResetCount()
+    {
+        count = 0;
+    }
+}
